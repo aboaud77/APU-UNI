@@ -1,0 +1,197 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #333;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.welcome-card,
+.result-card,
+.groups-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.welcome-card h2,
+.result-card h2,
+.groups-section h2 {
+    margin-bottom: 15px;
+    color: #5b54c7;
+}
+
+.welcome-card > p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5145cd;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.success {
+    color: #16803c;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.partner-box {
+    background: #f0efff;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.partner-box h3 {
+    color: #5145cd;
+    margin-bottom: 8px;
+}
+
+.groups-section > p {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.groups-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.group {
+    background: #f3f2ff;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    overflow-wrap: anywhere;
+}
+
+.group h3 {
+    color: #5b54c7;
+    margin-bottom: 10px;
+}
+
+.group p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+.empty-message {
+    color: #888;
+    grid-column: 1 / -1;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 10px;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .welcome-card,
+    .result-card,
+    .groups-section {
+        padding: 20px;
+    }
+
+    .groups-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.reset-button {
+    background: #dc2626;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.reset-button:hover {
+    background: #991b1b;
+}
