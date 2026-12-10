@@ -1,4 +1,8 @@
 
+/* ========================================
+   1. GLOBAL SETTINGS
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -18,6 +22,11 @@ body {
     margin: auto;
 }
 
+
+/* ========================================
+   2. HEADER
+======================================== */
+
 header {
     text-align: center;
     color: white;
@@ -32,6 +41,11 @@ header h1 {
 header p {
     font-size: 16px;
 }
+
+
+/* ========================================
+   3. MAIN CARDS
+======================================== */
 
 .welcome-card,
 .result-card,
@@ -54,6 +68,11 @@ header p {
     line-height: 1.6;
     margin-bottom: 20px;
 }
+
+
+/* ========================================
+   4. FORM
+======================================== */
 
 form {
     display: flex;
@@ -94,6 +113,16 @@ button:hover {
     background: #5145cd;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   5. MESSAGES
+======================================== */
+
 .message {
     margin-top: 15px;
     font-weight: bold;
@@ -108,6 +137,11 @@ button:hover {
     color: #dc2626;
 }
 
+
+/* ========================================
+   6. PARTNER RESULT
+======================================== */
+
 .partner-box {
     background: #f0efff;
     padding: 20px;
@@ -119,6 +153,11 @@ button:hover {
     color: #5145cd;
     margin-bottom: 8px;
 }
+
+
+/* ========================================
+   7. CREATED PAIRS
+======================================== */
 
 .groups-section > p {
     margin-bottom: 15px;
@@ -155,36 +194,10 @@ button:hover {
     grid-column: 1 / -1;
 }
 
-.hidden {
-    display: none;
-}
 
-footer {
-    text-align: center;
-    color: white;
-    padding: 10px;
-}
-
-@media (max-width: 500px) {
-    body {
-        padding: 20px 12px;
-    }
-
-    header h1 {
-        font-size: 25px;
-    }
-
-    .welcome-card,
-    .result-card,
-    .groups-section {
-        padding: 20px;
-    }
-
-    .groups-container {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* ========================================
+   8. RESET BUTTON
+======================================== */
 
 .reset-button {
     background: #dc2626;
@@ -197,15 +210,33 @@ footer {
 }
 
 
-/* STUDENT PAIRING BOARD */
+/* ========================================
+   9. GENERAL UTILITIES
+======================================== */
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: white;
+    padding: 10px;
+}
+
+
+/* ========================================
+   10. STUDENT PAIRING BOARD
+======================================== */
 
 .roster-section {
     background: white;
     padding: 25px;
     border-radius: 15px;
     margin-bottom: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
     overflow: hidden;
+    scroll-margin-top: 20px;
 }
 
 .roster-header {
@@ -213,12 +244,13 @@ footer {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
-    gap: 10px;
+    gap: 15px;
 }
 
 .roster-header h2 {
     color: #5b54c7;
     margin-bottom: 6px;
+    font-size: 25px;
 }
 
 .roster-header p {
@@ -233,6 +265,8 @@ footer {
     font-size: 12px;
     font-weight: bold;
     color: #16a34a;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .live-dot {
@@ -250,7 +284,10 @@ footer {
     }
 }
 
-/* Statistics */
+
+/* ========================================
+   11. PAIRING STATISTICS
+======================================== */
 
 .roster-stats {
     display: grid;
@@ -285,7 +322,10 @@ footer {
     color: #5b54c7;
 }
 
-/* Student list */
+
+/* ========================================
+   12. STUDENT LIST
+======================================== */
 
 .roster-list {
     display: flex;
@@ -303,6 +343,7 @@ footer {
     align-items: center;
     gap: 12px;
     transition: background 0.3s;
+    min-width: 0;
 }
 
 .student-info {
@@ -315,6 +356,7 @@ footer {
     font-weight: bold;
     color: #333;
     overflow-wrap: anywhere;
+    line-height: 1.5;
 }
 
 .student-tp {
@@ -327,6 +369,7 @@ footer {
     font-size: 12px;
     color: #5b54c7;
     margin-top: 5px;
+    overflow-wrap: anywhere;
 }
 
 .student-status {
@@ -347,51 +390,60 @@ footer {
     color: #4338ca;
 }
 
-/* Random shuffle animation */
+
+/* ========================================
+   13. RANDOM SHUFFLE ANIMATION
+======================================== */
 
 .roster-list.shuffling .student-row {
-    animation: randomShuffle 0.48s ease-in-out both;
+    animation: randomShuffle 1.4s ease-in-out both;
+    will-change: transform, background-color, box-shadow;
 }
+
+/* Top-to-bottom animation delays */
 
 .roster-list.shuffling .student-row:nth-child(1) {
     animation-delay: 0s;
 }
 
 .roster-list.shuffling .student-row:nth-child(2) {
-    animation-delay: 0.065s;
+    animation-delay: 0.12s;
 }
 
 .roster-list.shuffling .student-row:nth-child(3) {
-    animation-delay: 0.13s;
+    animation-delay: 0.24s;
 }
 
 .roster-list.shuffling .student-row:nth-child(4) {
-    animation-delay: 0.195s;
+    animation-delay: 0.36s;
 }
 
 .roster-list.shuffling .student-row:nth-child(5) {
-    animation-delay: 0.26s;
+    animation-delay: 0.48s;
 }
 
 .roster-list.shuffling .student-row:nth-child(6) {
-    animation-delay: 0.325s;
+    animation-delay: 0.60s;
 }
 
 .roster-list.shuffling .student-row:nth-child(7) {
-    animation-delay: 0.39s;
+    animation-delay: 0.72s;
 }
 
 .roster-list.shuffling .student-row:nth-child(8) {
-    animation-delay: 0.455s;
+    animation-delay: 0.84s;
 }
 
 .roster-list.shuffling .student-row:nth-child(9) {
-    animation-delay: 0.52s;
+    animation-delay: 0.96s;
 }
 
 .roster-list.shuffling .student-row:nth-child(10) {
-    animation-delay: 0.585s;
+    animation-delay: 1.08s;
 }
+
+
+/* Animation colors and movement */
 
 @keyframes randomShuffle {
 
@@ -402,18 +454,31 @@ footer {
         box-shadow: none;
     }
 
-    35% {
-        transform: scale(1.055);
+    20% {
+        transform: scale(1.04);
         background: #a5f3fc;
         border-color: #06b6d4;
-        box-shadow: 0 0 18px rgba(6,182,212,0.35);
+        box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
     }
 
-    65% {
+    40% {
         transform: scale(0.98);
         background: #c4b5fd;
         border-color: #8b5cf6;
-        box-shadow: 0 0 18px rgba(139,92,246,0.35);
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+    }
+
+    65% {
+        transform: scale(1.055);
+        background: #bfdbfe;
+        border-color: #3b82f6;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    85% {
+        transform: scale(0.99);
+        background: #ddd6fe;
+        border-color: #7c3aed;
     }
 
     100% {
@@ -424,32 +489,156 @@ footer {
     }
 }
 
+
+/* ========================================
+   14. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 100%;
+    }
+
+    .roster-header h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ========================================
+   15. MOBILE RESPONSIVENESS
+======================================== */
+
 @media (max-width: 500px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .welcome-card,
+    .result-card,
+    .groups-section {
+        padding: 20px;
+    }
+
+    .groups-container {
+        grid-template-columns: 1fr;
+    }
 
     .roster-section {
         padding: 18px;
     }
 
+    .roster-header {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .roster-header h2 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    .roster-header p {
+        font-size: 13px;
+    }
+
+    .live-indicator {
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .roster-stats {
+        gap: 10px;
+    }
+
+    .stat-box {
+        padding: 14px 8px;
+    }
+
+    .stat-box h3 {
+        font-size: 25px;
+    }
+
+    .stat-box p {
+        font-size: 12px;
+    }
+
     .student-row {
         padding: 12px 10px;
+        gap: 8px;
     }
 
     .student-name {
         font-size: 13px;
     }
 
+    .student-tp {
+        font-size: 11px;
+    }
+
+    .student-partner {
+        font-size: 11px;
+    }
+
     .student-status {
         font-size: 10px;
         padding: 5px 7px;
     }
+
 }
 
-/* Accessibility */
+
+/* ========================================
+   16. SMALL PHONE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .roster-header h2 {
+        font-size: 18px;
+    }
+
+    .live-indicator {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .student-name {
+        font-size: 12px;
+    }
+
+    .student-status {
+        font-size: 9px;
+        padding: 4px 6px;
+    }
+
+}
+
+
+/* ========================================
+   17. ACCESSIBILITY
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .roster-list.shuffling .student-row,
     .live-dot {
         animation: none;
     }
-}
 
+    .student-row {
+        transition: none;
+    }
+
+}
