@@ -61,6 +61,8 @@ const form = document.getElementById("pair-form");
 const tpInput = document.getElementById("tp-number");
 const message = document.getElementById("message");
 
+const submitButton = form.querySelector("button");
+
 const resultSection =
     document.getElementById("result-section");
 
@@ -75,6 +77,15 @@ const pairCounter =
 
 const resetButton =
     document.getElementById("reset-btn");
+
+const rosterList =
+    document.getElementById("roster-list");
+
+const remainingCount =
+    document.getElementById("remaining-count");
+
+const pairedCount =
+    document.getElementById("paired-count");
 
 
 // 5. Shared data
@@ -95,7 +106,7 @@ function findExistingPair(tp) {
 }
 
 
-// 7. Display all pairs
+// 7. Display all created pairs
 
 function displayPairs() {
 
@@ -137,7 +148,94 @@ function displayPairs() {
 }
 
 
-// 8. Display partner result
+// 8. Display student pairing board
+
+function displayRoster() {
+
+    rosterList.innerHTML = "";
+
+    const pairedStudents = new Map();
+
+    pairs.forEach(pair => {
+
+        pairedStudents.set(
+            pair.student1.tp,
+            pair.student2.name
+        );
+
+        pairedStudents.set(
+            pair.student2.tp,
+            pair.student1.name
+        );
+
+    });
+
+    // Update statistics
+
+    const pairedTotal = pairedStudents.size;
+
+    remainingCount.textContent =
+        students.length - pairedTotal;
+
+    pairedCount.textContent = pairedTotal;
+
+
+    // Display all students
+
+    students.forEach(student => {
+
+        const partner = pairedStudents.get(student.tp);
+
+        const isPaired = Boolean(partner);
+
+        const row = document.createElement("div");
+        row.className = "student-row";
+
+        const info = document.createElement("div");
+        info.className = "student-info";
+
+        const name = document.createElement("div");
+        name.className = "student-name";
+        name.textContent = student.name;
+
+        const tp = document.createElement("div");
+        tp.className = "student-tp";
+        tp.textContent = student.tp;
+
+        info.append(name, tp);
+
+        if (isPaired) {
+
+            const partnerInfo = document.createElement("div");
+            partnerInfo.className = "student-partner";
+
+            partnerInfo.textContent =
+                `Partner: ${partner}`;
+
+            info.appendChild(partnerInfo);
+
+        }
+
+        const status = document.createElement("span");
+
+        status.className = isPaired
+            ? "student-status status-paired"
+            : "student-status status-remaining";
+
+        status.textContent = isPaired
+            ? "PAIRED"
+            : "REMAINING";
+
+        row.append(info, status);
+
+        rosterList.appendChild(row);
+
+    });
+
+}
+
+
+// 9. Display partner result
 
 function showPartner(student, partner) {
 
@@ -166,7 +264,7 @@ function showPartner(student, partner) {
 }
 
 
-// 9. Listen for database changes
+// 10. Listen for Firebase database changes
 
 function listenToPairs() {
 
@@ -180,12 +278,16 @@ function listenToPairs() {
 
         displayPairs();
 
+        displayRoster();
+
         databaseReady = true;
 
-        form.querySelector("button").disabled = false;
+        submitButton.disabled = false;
         tpInput.disabled = false;
 
-        message.textContent = "Database connected successfully!";
+        message.textContent =
+            "Database connected successfully!";
+
         message.className = "message success";
 
     }, (error) => {
@@ -200,7 +302,7 @@ function listenToPairs() {
 }
 
 
-// 10. Create a pair using a Firebase transaction
+// 11. Create a pair using Firebase transaction
 
 async function createPair(student) {
 
@@ -250,7 +352,7 @@ async function createPair(student) {
                     return;
                 }
 
-                // Random partner
+                // Select random partner
 
                 const randomIndex = Math.floor(
                     Math.random() * availableStudents.length
@@ -258,7 +360,7 @@ async function createPair(student) {
 
                 const partner = availableStudents[randomIndex];
 
-                // Save the new pair
+                // Save new pair
 
                 currentPairs.push({
                     student1: student,
@@ -277,6 +379,7 @@ async function createPair(student) {
             }
         );
 
+
         if (!result.committed) {
 
             message.textContent =
@@ -288,12 +391,15 @@ async function createPair(student) {
 
         }
 
-        const updatedPairs = result.snapshot.val()?.pairs || [];
+
+        const updatedPairs =
+            result.snapshot.val()?.pairs || [];
 
         const existingPair = updatedPairs.find(pair =>
             pair.student1.tp === student.tp ||
             pair.student2.tp === student.tp
         );
+
 
         if (existingPair) {
 
@@ -321,12 +427,15 @@ async function createPair(student) {
             showPartner(student, partner);
 
             return;
+
         }
+
 
         message.textContent =
             "All five pairs have already been created!";
 
         message.className = "message error";
+
 
     } catch (error) {
 
@@ -342,7 +451,40 @@ async function createPair(student) {
 }
 
 
-// 11. Handle form submission
+// 12. Random shuffle animation
+
+function playShuffleAnimation() {
+
+    return new Promise(resolve => {
+
+        // Remove previous animation
+
+        rosterList.classList.remove("shuffling");
+
+        // Restart CSS animation
+
+        void rosterList.offsetWidth;
+
+        // Start animation
+
+        rosterList.classList.add("shuffling");
+
+        // Wait until animation finishes
+
+        setTimeout(() => {
+
+            rosterList.classList.remove("shuffling");
+
+            resolve();
+
+        }, 1200);
+
+    });
+
+}
+
+
+// 13. Handle form submission
 
 form.addEventListener("submit", async function(event) {
 
@@ -356,14 +498,18 @@ form.addEventListener("submit", async function(event) {
         message.className = "message error";
 
         return;
+
     }
+
 
     const enteredTP =
         tpInput.value.trim().toUpperCase();
 
+
     const student = students.find(student =>
         student.tp === enteredTP
     );
+
 
     // Validate TP number
 
@@ -377,7 +523,9 @@ form.addEventListener("submit", async function(event) {
         tpInput.focus();
 
         return;
+
     }
+
 
     // Check existing pair
 
@@ -400,7 +548,11 @@ form.addEventListener("submit", async function(event) {
         tpInput.value = "";
 
         return;
+
     }
+
+
+    // Check whether all pairs are completed
 
     if (pairs.length >= 5) {
 
@@ -410,16 +562,48 @@ form.addEventListener("submit", async function(event) {
         message.className = "message error";
 
         return;
+
     }
 
-    await createPair(student);
 
-    tpInput.value = "";
+    // =====================================
+    // START SHUFFLE ANIMATION AND PAIRING
+    // =====================================
+
+    submitButton.disabled = true;
+    tpInput.disabled = true;
+
+    try {
+
+        // Animate all student names
+
+        message.textContent =
+            "Shuffling students... Good luck! 🎲";
+
+        message.className = "message success";
+
+        await playShuffleAnimation();
+
+
+        // Create random pair after animation
+
+        await createPair(student);
+
+    } finally {
+
+        // Enable button and input again
+
+        submitButton.disabled = false;
+        tpInput.disabled = false;
+
+        tpInput.value = "";
+
+    }
 
 });
 
 
-// 12. Reset all pairs
+// 14. Reset all pairs
 
 resetButton.addEventListener("click", async function() {
 
@@ -434,6 +618,7 @@ resetButton.addEventListener("click", async function() {
         alert("Incorrect password!");
 
         return;
+
     }
 
     const confirmReset = confirm(
@@ -441,6 +626,7 @@ resetButton.addEventListener("click", async function() {
     );
 
     if (!confirmReset) return;
+
 
     try {
 
@@ -453,6 +639,7 @@ resetButton.addEventListener("click", async function() {
                 applyLocally: false
             }
         );
+
 
         if (result.committed) {
 
@@ -476,19 +663,23 @@ resetButton.addEventListener("click", async function() {
 });
 
 
-// 13. Connect to Firebase
+// 15. Connect to Firebase
 
-form.querySelector("button").disabled = true;
+submitButton.disabled = true;
 tpInput.disabled = true;
 
 signInAnonymously(auth)
+
     .then(() => {
 
-        console.log("Firebase authentication successful!");
+        console.log(
+            "Firebase authentication successful!"
+        );
 
         listenToPairs();
 
     })
+
     .catch((error) => {
 
         console.error(error);
